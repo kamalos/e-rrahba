@@ -1,0 +1,11 @@
+{
+  "name": "sheep-price-predictor",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build:frontend": "pnpm --filter frontend build",
+    "dev:backend": "uv run --directory apps/backend uvicorn app.main:app --reload --port 8000",
+    "test:backend": "uv run --directory apps/backend pytest"
+  }
+}

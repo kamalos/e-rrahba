@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "name": "polynomial-regression-degre-1",
+  "trained_at": "2026-11-28T21:02:49",
+  "raw_features": [
+    "weight_kg",
+    "age_months",
+    "breed",
+    "gender",
+    "days_before_eid",
+    "demand_index",
+    "region",
+    "rainfall_index",
+    "livestock_supply",
+    "purchasing_power"
+  ],
+  "categorical_encoders": {
+    "breed": {
+      "type": "ordinal",
+      "mapping": {
+        "Sardi": 0,
+        "Timahdite": 1,
+        "Beni Guil": 2,
+        "D'man": 4,
+        "Boujaad": 6
+      }
+    },
+    "gender": {
+      "type": "ordinal",
+      "mapping": {
+        "Mâle": 1,
+        "Femelle": 0
+      }
+    },
+    "region": {
+      "type": "ordinal",
+      "mapping": {
+        "Tanger-Tétouan-Al Hoceïma": 3,
+        "L'Oriental": 4,
+        "Fès-Meknès": 6,
+        "Rabat-Salé-Kénitra": 7,
+        "Béni Mellal-Khénifra": 8,
+        "Casablanca-Settat": 9,
+        "Marrakech-Safi": 11
+      }
+    }
+  },
+  "polynomial": {
+    "degree": 1,
+    "powers": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "scaling": {
+    "mean": [
+      47.09444444444444,
+      15.277777777777779,
+      1.0075757575757576,
+      0.20454545454545456,
+      213.98232323232324,
+      0.10516792929292935,
+      6.017676767676767,
+      0.544898737373738,
+      52.621212121212125,
+      1.169248989898986
+    ],
+    "std": [
+      8.31803562210153,
+      8.126127652042161,
+      1.018735194138275,
+      0.4033690761204297,
+      96.59039410307035,
+      0.023915449905804,
+      0.9546222779197377,
+      0.06905299877499818,
+      72.7017774124868,
+      0.10836278515270056
+    ]
+  },
+  "theta": [
+    560.5234275934167,
+    -4.410303880771239,
+    -4.765538410147368,
+    47.109390795969006,
+    -110.84146858273095,
+    -6.23057704025745,
+    -115.82772886088935,
+    -116.31004868518137,
+    35.88805688455576,
+    78.85938573582067,
+    3253.1106565656514
+  ],
+  "metadata": {
+    "code_mapping_note": "Noms de races/régions attribués par convention d'équipe (ordre croissant des codes -> ordre de la liste du site). Aucune légende dans le dataset : non vérifié.",
+    "seed": 42,
+    "learning_rate": 0.1,
+    "iterations": 1000,
+    "n_train": 396,
+    "n_test": 99,
+    "rmse_test_dh": 396.7441214776755,
+    "r2_test": 0.6715963200976907,
+    "train_ranges": {
+      "weight_kg": [
+        23.6,
+        65.0
+      ],
+      "age_months": [
+        4.0,
+        36.0
+      ],
+      "breed": [
+        0.0,
+        6.0
+      ],
+      "gender": [
+        0.0,
+        1.0
+      ],
+      "days_before_eid": [
+        1.0,
+        365.0
+      ],
+      "demand_index": [
+        0.0389,
+        0.15
+      ],
+      "region": [
+        3.0,
+        11.0
+      ],
+      "rainfall_index": [
+        0.1143,
+        0.7971
+      ],
+      "livestock_supply": [
+        1.0,
+        156.0
+      ],
+      "purchasing_power": [
+        0.7127,
+        1.2147
+      ]
+    }
+  }
+}

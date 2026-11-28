@@ -1,0 +1,4 @@
+packages:
+  - "apps/frontend"
+minimumReleaseAgeExclude:
+  - lucide-react@1.83.0

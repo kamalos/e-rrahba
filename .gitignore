@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.db
+.DS_Store
+# Trained model artifact: commit it only if you want to share it
+# data/model/model_artifact.json
