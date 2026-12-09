@@ -1,1 +1,8 @@
-appwrite>=23.0.0,<24.0.0
+# Installed by Appwrite at build time: pip install -r requirements.txt
+fastapi>=0.115
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+numpy>=1.26
+# Driver for a hosted PostgreSQL database (Neon, Supabase...). Not needed with SQLite.
+psycopg[binary]>=3.1

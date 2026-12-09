@@ -14,17 +14,27 @@ from app.services.prediction_service import (
 )
 
 
+def init_state(app: FastAPI, settings: Settings):
+    """Creates the DB tables, loads the model and stores both on `app.state`.
+
+    Shared by the normal startup (lifespan, used with Uvicorn) and by the Appwrite
+    function entrypoint (src/main.py), which has no ASGI lifespan. Returns the engine.
+    """
+    engine = create_db_engine(settings.database_url)
+    Base.metadata.create_all(engine)  # simple init strategy: create missing tables
+    app.state.session_factory = create_session_factory(engine)
+    service = PredictionService(settings.model_artifact_path)
+    service.load()
+    app.state.prediction_service = service
+    return engine
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        engine = create_db_engine(settings.database_url)
-        Base.metadata.create_all(engine)  # simple init strategy: create missing tables
-        app.state.session_factory = create_session_factory(engine)
-        service = PredictionService(settings.model_artifact_path)
-        service.load()
-        app.state.prediction_service = service
+        engine = init_state(app, settings)
         yield
         engine.dispose()
 
